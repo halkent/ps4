@@ -17,27 +17,27 @@ function awaitpl(){
 function load_exploit(){
     document.getElementById('notify').style.display = ''
     document.getElementById('notify').className = 'notification'
-    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem başlatılıyor... Lütfen bekleyin.</h1>'; }, 50); 
+    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem başlatılıyor... Lütfen bekleyin.</h1>'; }, 50);
 }
 
 function load_exploit_already(){
     document.getElementById('notify').style.display = ''
     document.getElementById('notify').className = 'notification'
-    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem zaten uygulanmış — ek işlem gerekmiyor</h1>'; }, 50); 
+    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem zaten uygulanmış — ek işlem gerekmiyor</h1>'; }, 50);
     setTimeout(ani2, 4000);
 }
 
 function goldhen_already(){
     document.getElementById('notify').style.display = ''
     document.getElementById('notify').className = 'notification'
-    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>GoldHEN BinLoader etkin.</h1>'; }, 50); 
+    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>GoldHEN BinLoader etkin.</h1>'; }, 50);
     setTimeout(ani2, 4000);
 }
 
 function load_exploit_done(){
     document.getElementById('notify').style.display = ''
     document.getElementById('notify').className = 'notification'
-    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem başarılı! GoldHEN v2.4b18.12 yüklendi.</h1>'; }, 50); 
+    setTimeout(function(){document.getElementById('log').innerHTML ='<h1 style=color:#c5c7ff>İşlem başarılı! GoldHEN v2.4b18.14 yüklendi.</h1>'; }, 50);
     setTimeout(ani2, 4000);
 }
 
