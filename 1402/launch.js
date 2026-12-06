@@ -25,44 +25,16 @@ var countEl = document.getElementById("count");
 var cacheEl = document.getElementById("cache");
 var ticker = null;
 var waitingForCache = false;
-var cacheTimer = null;
 var gone = false;
 
-/* How long the start may wait for the cache before it goes anyway.
- *
- * With no route the manifest check does not fail fast -- it sits on a
- * network timeout, measured at 20-30 s on a console, and the page said
- * "Dosyaların hazırlanması bekleniyor" the whole time. Offline use is a first-class
- * case here, not an edge case: the files are already on disk, and a run
- * from them is exactly as good. So the wait is a courtesy with an upper
- * bound, never a gate. */
-var CACHE_WAIT_MS = 4000;
-
-/* The offline cache, and the one state that must not be run through.
- *
- * While the manifest is being checked or fetched, some modules are the ones
- * the page loaded with and some are not yet on disk -- starting there can mix
- * two builds. Every other state is fine to start from: IDLE is cached and
- * current, UNCACHED means no cache at all (which works as long as the server
- * answers), and a browser with no Application Cache at all -- every desktop
- * browser since Chrome 95 -- must obviously still be able to start.
- *
- * So this blocks on CHECKING and DOWNLOADING and nothing else. The inverse,
- * passing only on IDLE, leaves the button dead wherever the cache is absent.
- *
- * The idea is titotryh-ux's, from Fewi-PS4 911e08a. */
+/* Only a completed AppCache may start the next page. A failed online
+ * update can still leave a usable installed cache (IDLE). */
 var appCache = (function () {
   try { return window.applicationCache || null; } catch (e) { return null; }
 })();
 
-function cacheBusy() {
-  if (!appCache) return false;
-  try {
-    return appCache.status === appCache.CHECKING
-        || appCache.status === appCache.DOWNLOADING;
-  } catch (e) {
-    return false;
-  }
+function cacheReady() {
+  return appCache && appCache.status === appCache.IDLE;
 }
 
 /* UPDATEREADY used to print "reopen this page" and leave it at that -- while
@@ -88,10 +60,11 @@ function swapAndReload() {
 
 function cacheNote() {
   if (!cacheEl) return;
-  if (!appCache) { cacheEl.textContent = window.hkT(""); return; }
+  if (!appCache) { cacheEl.textContent = window.hkT("Çevrimdışı önbellek kullanılamıyor."); return; }
   var text = appCache.status === appCache.IDLE ? "Çevrimdışı dosyalar hazır." : "";
   try {
-    if (appCache.status === appCache.CHECKING) text = "Güncellemeler kontrol ediliyor";
+    if (appCache.status === appCache.UNCACHED) text = "Çevrimdışı dosyalar kurulmamış. İnternet açıkken sayfayı yenileyin.";
+    else if (appCache.status === appCache.CHECKING) text = "Güncellemeler kontrol ediliyor";
     else if (appCache.status === appCache.DOWNLOADING) text = "Dosyalar indiriliyor — lütfen bekle";
     else if (appCache.status === appCache.UPDATEREADY) text = "Yeni sürüm hazır — sayfa yenileniyor";
     else if (appCache.status === appCache.OBSOLETE) text = "Önbellek kullanılamıyor — internet bağlantısı gerekiyor";
@@ -99,8 +72,12 @@ function cacheNote() {
   cacheEl.textContent = window.hkT(text);
 }
 
-function cacheChanged() {
+function cacheChanged(event) {
   cacheNote();
+  if (event && event.type === 'progress' && event.total > 0 && cacheEl) {
+    cacheEl.textContent = window.hkT('Çevrimdışı dosyalar kaydediliyor: %') +
+      Math.round(event.loaded / event.total * 100);
+  }
   /* A newer build is on disk. Take it before anything starts. */
   try {
     if (appCache && appCache.status === appCache.UPDATEREADY) {
@@ -111,7 +88,7 @@ function cacheChanged() {
   } catch (e) {}
   /* Someone pressed start while the files were still coming down. Go now
      that they are here, rather than making them press again. */
-  if (waitingForCache && !cacheBusy()) {
+  if (waitingForCache && cacheReady()) {
     waitingForCache = false;
     start();
   }
@@ -161,26 +138,17 @@ function picked() {
 
 function start() {
   stopClock();
-  /* A newer build is already on disk: take it and come back as a fresh page
-     load. UPDATEREADY is deliberately NOT part of cacheBusy() -- if the
-     timestamp guard refuses the swap, we must go on rather than wait for an
-     event that will not come again. */
+  /* Take an installed update before starting. If a reload was just requested,
+     remain here rather than mixing the current page with the newer files. */
   try {
     if (appCache && appCache.status === appCache.UPDATEREADY) {
       if (swapAndReload()) return;
     }
   } catch (e) {}
-  /* Not a refusal -- a bounded wait, and offline none at all. */
-  if (!offline() && cacheBusy()) {
+  if (!cacheReady()) {
     waitingForCache = true;
-    countEl.textContent = window.hkT("Dosyaların hazırlanması bekleniyor");
+    countEl.textContent = window.hkT("Çevrimdışı dosyalar tamamlanmadan işlem başlatılmaz. İnternet açıkken bu sayfada bekleyin.");
     cacheNote();
-    if (cacheTimer === null) {
-      cacheTimer = setTimeout(function () {
-        cacheTimer = null;
-        if (!gone) { countEl.textContent = window.hkT("Önbellek yanıt vermedi — çevrimiçi işlem başlıyor"); go(); }
-      }, CACHE_WAIT_MS);
-    }
     return;
   }
   go();
@@ -189,12 +157,7 @@ function start() {
 function go() {
   if (gone) return;
   gone = true;
-  if (cacheTimer !== null) { clearTimeout(cacheTimer); cacheTimer = null; }
   location.href = "jb.html?" + TARGET[picked()];
-}
-
-function offline() {
-  try { return navigator.onLine === false; } catch (e) { return false; }
 }
 
 function stopClock() {

@@ -177,10 +177,22 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
             };
             appCache.onnoupdate = function () { openHost('Offline Cache Ready'); };
             appCache.onerror = function () {
+                // A network error checking the manifest does not invalidate an installed cache.
+                if (appCache.status === appCache.IDLE) {
+                    openHost('Offline Cache Ready');
+                    return;
+                }
+                if (appCache.status === appCache.UPDATEREADY) {
+                    appCache.onupdateready();
+                    return;
+                }
                 setCached(false);
                 progressLabel.innerHTML = window.hkT('Çevrimdışı önbellek kurulamadı. Clear browser data and reload while online.');
             };
             appCache.onobsolete = appCache.onerror;
+            // The event can have fired before this script was installed.
+            if (appCache.status === appCache.IDLE) openHost('Offline Cache Ready');
+            else if (appCache.status === appCache.UPDATEREADY) appCache.onupdateready();
         }());
     </script>
 

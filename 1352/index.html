@@ -319,6 +319,12 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
     ac.addEventListener("error", function () {
         if (!finishCache()) return;
         sessionRemove(cacheReloadKey);
+        // Offline manifest checks fail even when all resources remain installed.
+        if (ac.status === ac.IDLE) {
+            setCache("Çevrimdışı — önbellekteki dosyalar kullanılıyor", true);
+            go();
+            return;
+        }
         setCache("Önbellek kullanılamıyor");
         waitForTap("ÖNBELLEK HATASI — çevrimiçi devam etmek için X tuşuna basın veya dokunun", go);
     }, false);
@@ -329,7 +335,7 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
         setState("ÖNBELLEK GÜNCEL DEĞİL — tarayıcı verilerini temizleyip sayfayı yeniden açın", "bad");
     }, false);
 
-    if (!navigator.onLine) {
+    if (!navigator.onLine && ac.status === ac.IDLE) {
         finishCache();
         setCache("Çevrimdışı — önbellekteki dosyalar kullanılıyor", true);
         go();

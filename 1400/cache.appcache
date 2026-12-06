@@ -56,3 +56,8 @@ CACHE:
 # Offline dependency audit 2026-12-04
 CACHE:
 ../hg-favicon.png?v=hg1 #2d6795c58ad7c3815322d62a29d1d69fd34139d737afe1ea8969891d7c70d125
+
+# Exact offline navigation URLs 2026-12-06
+CACHE:
+./ #6495b834e7cf7fdbe2f740a52a7eb18972aef5922bd86fba45036112bd05d3a2
+jb.html?log=1&afterglow=run&mode=goldhen #8570b4821d8b37071372df97294493d1b90f74605177293d65961d9560d4cc3b
