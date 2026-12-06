@@ -20,3 +20,13 @@ cache installation completes. Close the browser, disconnect the Internet, then
 reopen that same URL. Repeat via /ps4/ after its separate menu cache has installed.
 The browser must reach the locally cached run page. A failed manifest update
 must not be reported as loss of an otherwise installed cache.
+
+Follow-up audit, 2026-12-06: 51 simulated scenarios now include first-install
+checks/downloads lasting longer than 60 seconds for 5.05, 1300 and 1352, plus
+CSSFontFace latest/stable update selection and offline status. The 14.00 landing
+page also handles an already-IDLE cache when the completion event has passed.
+`python tests/check-manifests.py` checks all 13 manifests, 713 resource/fallback
+entries and the syntax of 53 UI/inline scripts without executing payloads.
+The 6.72 manifest and scripts passed the static checks; it has manual launch and
+does not use the affected automatic-start watchdog. Physical-console testing
+is still required for each firmware; these checks do not emulate a PS4 browser.

@@ -345,6 +345,11 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
                ac.status === ac.UNCACHED) {
         setCache("Çevrimdışı önbellek bekleniyor...");
         cacheWatchdog = setTimeout(function () {
+            // A slow download must still be allowed to deliver cached/updateready.
+            if (ac.status === ac.DOWNLOADING || ac.status === ac.CHECKING || ac.status === ac.UNCACHED) {
+                setCache("Dosyalar hâlâ indiriliyor — interneti kapatmadan bekleyin");
+                return;
+            }
             if (!finishCache()) return;
             setCache("Önbellek kontrolü zaman aşımına uğradı");
             waitForTap("ÖNBELLEK ZAMAN AŞIMI — çevrimiçi devam etmek için X tuşuna basın veya dokunun", go);
@@ -353,6 +358,11 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
         setCache("Önbellek hazır — güncellemeler kontrol ediliyor...");
         try { ac.update(); } catch (error) {}
         cacheWatchdog = setTimeout(function () {
+            // A slow download must still be allowed to deliver cached/updateready.
+            if (ac.status === ac.DOWNLOADING || ac.status === ac.CHECKING || ac.status === ac.UNCACHED) {
+                setCache("Dosyalar hâlâ indiriliyor — interneti kapatmadan bekleyin");
+                return;
+            }
             if (!finishCache()) return;
             sessionRemove(cacheReloadKey);
             setCache("Önbellek hazır — çevrimdışı kullanılabilir", true);

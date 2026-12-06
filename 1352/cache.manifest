@@ -8,7 +8,7 @@ CACHE MANIFEST
 # v4 - startup, AppCache and telemetry reliability 20261003
 
 CACHE:
-index.html #3d1a3a455d78329df6b943bd70d5482550b268e1890e5fa123a7e85350f27045
+index.html #aa5ac05862bb3cf34e6287310bd234778e6edef047ffe1ce5d6c5593f896bffa
 jb.html #74a3bcf21415a7d4564d260b3d287c683bb02caf37c5ce237d12a76d9dda6178
 cache.html #a9c1571d0b850fe3e259fe93f77b859a3c893fef3d3874fb068c12685622abb6
 ../halkent.svg #03b1251eb737e4fda061b7c4f8f1210149f9cd7f7a9d1f0b80ba85f4101e04e6

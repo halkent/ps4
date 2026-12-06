@@ -295,10 +295,10 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
             show('Önbellek güncel değil — tarayıcı verilerini temizleyip sayfayı yenileyin');
         }, false);
 
-        if (!navigator.onLine) {
+        if (!navigator.onLine && cache.status === cache.IDLE) {
             show('Offline — using cached resources', true);
         } else if (cache.status === cache.UPDATEREADY) {
-            show('Önbellek güncellendi — sayfa yenileniyor...', true);
+            show('Önbellek güncellemesi hazır — uygulamak için sayfayı yenileyin', true);
         } else if (cache.status === cache.IDLE) {
             show('Önbellek hazır — çevrimdışı kullanılabilir', true);
         }

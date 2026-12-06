@@ -355,11 +355,14 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
                 status505('Çevrimdışı önbellek bekleniyor...');
                 host505Watchdog = setTimeout(function () {
                     if (finished) return;
+                    if (ac.status === ac.DOWNLOADING) {
+                        status505('Dosyalar hâlâ indiriliyor — interneti kapatmadan bekleyin');
+                        return;
+                    }
                     if (hasUsableCache()) {
                         startFromCache('Önbellek kontrolü zaman aşımına uğradı. Kayıtlı dosyalardan başlatılıyor...');
                     } else {
-                        finish();
-                        status505('Önbellek kontrolü zaman aşımına uğradı. Dosyaları kurmak için internete bağlanıp yeniden deneyin.');
+                        status505('Önbellek henüz tamamlanmadı. İnternet açıkken bekleyin veya sayfayı yenileyin.');
                     }
                 }, cacheInstalled ? 8000 : 60000);
             }

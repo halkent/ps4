@@ -4,8 +4,8 @@ CACHE MANIFEST
 # Brand logo refresh 2026-11-07
 # Halkent integration 2026-11-05
 # generated; do not edit by hand
-includes/script.js #cec5bf616503b5bf49f496a42cf760d06b3680df014a9bffb35ac70f854f2fc6
-index.html #9073a3f6d160e32decf23f362e253d6b8c9b0d84dd34f4d4e7c89330e4da2658
+includes/script.js #eca1a6af9a70bf2c80b7487b469f683d9bd9051aeb3344ba271e32ff3414f9d5
+index.html #e4f369bb09d209e6283737af2d745e3cf1f4c4ddbcc31c982c9b6dfbc87d8ddf
 src/lapse.js #8a3841c61ff8219c9b996672da74dbf65a57f5265265d6665c30449a14b4aeae
 src/loader.js #57f9bce0340bb5c7d59b24a5370c86300063edec435ece75c1491e55dbd980c8
 src/main.js #9ad081c8284d2b00f3201626b5090064cfbc26b2e7bee14ab585707340e5a17f

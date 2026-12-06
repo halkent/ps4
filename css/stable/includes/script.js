@@ -223,8 +223,11 @@
         function onError() {
             if (jailbreakRunning) return;
 
-            if (cache.status === cache.IDLE ||
-                cache.status === cache.UPDATEREADY) {
+            if (cache.status === cache.UPDATEREADY) {
+                onUpdate();
+                return;
+            }
+            if (cache.status === cache.IDLE) {
                 finish();
                 beginAutoJailbreak();
                 return;
@@ -263,11 +266,13 @@
         function armWatchdog() {
             clearWatchdog();
             watchdog = setTimeout(function () {
-                if (cache.status === cache.IDLE ||
-                    cache.status === cache.UPDATEREADY) {
+                if (cache.status === cache.UPDATEREADY) {
+                    onUpdate();
+                } else if (cache.status === cache.IDLE) {
                     finish();
                     beginAutoJailbreak();
-                } else if (cache.status === cache.DOWNLOADING) {
+                } else if (cache.status === cache.DOWNLOADING ||
+                           cache.status === cache.CHECKING || cache.status === cache.UNCACHED) {
                     armWatchdog();
                 } else {
                     onError();
@@ -292,10 +297,6 @@
         if (cache.status === cache.UPDATEREADY) {
             onUpdate();
         } else if (cache.status === cache.IDLE) {
-            finish();
-            beginAutoJailbreak();
-        } else if (cache.status === cache.CHECKING &&
-                   !navigator.onLine) {
             finish();
             beginAutoJailbreak();
         } else if (cache.status === cache.CHECKING ||

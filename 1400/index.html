@@ -412,5 +412,6 @@ body{background-color:#080f20!important;background-image:radial-gradient(ellipse
     if (!leaving) stop("Önbellek güncel değil", "PS4 tarayıcı verilerini temizleyip bu sayfayı yeniden açın.");
   });
   if (cache.status === cache.UPDATEREADY) applyUpdate();
+  else if (cache.status === cache.IDLE) ready();
 })();
 </script></body></html>
