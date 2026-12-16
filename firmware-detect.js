@@ -26,6 +26,7 @@
     add('13.02 13.04 13.50 13.52', './1352/index.html');
     add('14.00', './1400/');
     add('14.02', './1402/');
+    add('14.04', './1404/index.html');
     var target = routes[version];
     if (!target) {
         status.textContent = window.hkT('PS4 ' + version + ' algılandı. Bu sürüm için uygun bir sayfa bulunmuyor.');
