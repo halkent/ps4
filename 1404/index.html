@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr" manifest="ui.manifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 14.04 · Arayüz önizlemesi | Halkent</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321 radial-gradient(ellipse at top right,#153756,transparent 70%) no-repeat;color:#f5faff;font:18px/1.5 Arial,sans-serif;min-height:100vh;padding:6vh 5vw}
+main{max-width:900px;margin:auto}
+header{font-weight:bold;font-size:24px;letter-spacing:2px;margin-bottom:6vh}
+header span{color:#ff994d}
+section{position:relative;overflow:hidden;border:1px solid #345572;border-radius:22px;padding:5%;background:linear-gradient(125deg,#142f46,#0c192b)}
+section:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #245278;border-radius:50%;right:-170px;top:-200px;box-shadow:0 0 0 38px #122d45,0 0 0 39px #245278}
+section>*{position:relative}
+b{color:#80dcff;font-size:15px;letter-spacing:2px}
+h1{font-size:86px;line-height:1;margin:24px 0;letter-spacing:-4px}
+small{font-size:24px;letter-spacing:0;color:#89dafc}
+p{max-width:540px;color:#c2d6e6}
+footer{border-top:1px solid #345572;margin-top:34px;padding-top:24px}
+#state{display:block;margin:6px 0 20px}
+.ready{color:#7feac3}
+a,button{display:inline-block;font:inherit;font-weight:bold;padding:11px 19px;border-radius:9px;text-decoration:none;background:#80dcff;color:#081321;border:2px solid transparent;cursor:pointer;margin:5px 10px 5px 0}
+a{background:transparent;border-color:#44657f;color:white}
+a:focus,button:focus,a:hover,button:hover{outline:3px solid #ff994d}
+@media(max-width:540px){h1{font-size:60px}body{font-size:16px}section:before{display:none}}
+</style>
+<main>
+<header>HALK<span>ENT</span></header>
+<section>
+<b>ARAYÜZ ÖNİZLEMESİ</b>
+<h1>14.04 <small>PS4</small></h1>
+<p>Bu sayfada yalnızca arayüzü inceleyebilirsiniz. PS4 14.04 için çalıştırma özelliği bulunmuyor.</p>
+<footer>
+<b>ÇEVRİMDIŞI ERİŞİM</b>
+<span role="status" id="state">Arayüz önbelleği kontrol ediliyor…</span>
+<button onclick="location.reload()">Yeniden kontrol et</button>
+<a href="../#surumler">Sürümlere dön</a>
+</footer>
+</section>
+</main>
+<script>
+(function(){
+  var state=document.getElementById('state'), cache=window.applicationCache;
+  function show(message,ready){
+    state.textContent=message;
+    state.className=ready?'ready':'';
+  }
+  function done(){show('Hazır. Bu sayfayı internet olmadan da açabilirsiniz.',true);}
+  function fail(){show('Kayıt doğrulanamadı. İnternete bağlanıp yeniden kontrol edin.');}
+  if(cache){
+    cache.addEventListener('cached',done);
+    cache.addEventListener('noupdate',done);
+    cache.addEventListener('updateready',function(){cache.swapCache();done();});
+    cache.addEventListener('error',function(){if(cache.status===1)done();else fail();});
+    cache.addEventListener('obsolete',fail);
+    if(cache.status===1)done();
+  }else if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./ui-worker.js').then(function(reg){
+      function check(){
+        return caches.open('halkent-ui-1404-v1').then(function(store){
+          return store.match('./');
+        }).then(function(page){if(page)done();else fail();});
+      }
+      if(reg.active)return check();
+      var worker=reg.installing||reg.waiting;
+      if(!worker)return fail();
+      worker.addEventListener('statechange',function(){
+        if(worker.state==='activated')check().catch(fail);
+        if(worker.state==='redundant')fail();
+      });
+    }).catch(fail);
+  }else show('Bu tarayıcı çevrimdışı kaydı desteklemiyor.');
+})();
+</script>
+</html>
