@@ -160,19 +160,19 @@ h1{margin:0 0 22px;font-size:30px;line-height:1.28;letter-spacing:0;color:#e5eff
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="JB";s.textContent="";
+        b.disabled=false;b.textContent="İŞLEMİ BAŞLAT";s.textContent="";
         try{b.focus();}catch(e){}
       }
     });
     if(waited>240000&&!armed){
       clearInterval(arm);b.className="bad";s.className="bad";
-      s.textContent="primitive did not come up - cold boot and reload";
+      s.textContent="Başlatma tamamlanamadı; konsolu yeniden başlatıp sayfayı yenileyin";
     }
   },1000);
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
-    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="RUN";
+    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="İŞLEM SÜRÜYOR";
     s.className="";s.textContent="";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
@@ -186,17 +186,17 @@ h1{margin:0 0 22px;font-size:30px;line-height:1.28;letter-spacing:0;color:#e5eff
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            b.textContent="İŞLEM "+(k.step||0)+"/"+tot;
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
             f.className="done";f.style.width="100%";
-            b.className="done";b.textContent="DONE";
+            b.className="done";b.textContent="TAMAMLANDI";
             s.className="ok";s.textContent="";
             hideDiag();
           }else if(k.state==="failed"){
             clearInterval(poll);
-            f.className="bad";b.className="bad";b.textContent="STOP";
+            f.className="bad";b.className="bad";b.textContent="DURDURULDU";
             s.className="bad";s.textContent=k.err||"stopped";
             /* On failure show the console's own last answer and the log
                tail on the console's screen - no devtools on a PS4. */
@@ -240,13 +240,13 @@ h1{margin:0 0 22px;font-size:30px;line-height:1.28;letter-spacing:0;color:#e5eff
     return b.disabled&&t!=="WAIT"&&t!=="JB";
   }
   function freshNav(msg){
-    show(msg||"reloading fresh...");
+    show(msg||"Sayfa yeniden yükleniyor...");
     setTimeout(function(){
       location.replace(location.pathname+"?fresh="+(+new Date()));
     },350);
   }
   function hardUpdate(){
-    show("clearing local cache...");
+    show("Yerel önbellek temizleniyor...");
     try{ if(window.applicationCache){ try{ window.applicationCache.update(); }catch(e){} } }catch(e){}
     try{
       if(window.caches&&caches.keys){
@@ -273,21 +273,21 @@ h1{margin:0 0 22px;font-size:30px;line-height:1.28;letter-spacing:0;color:#e5eff
     function pct(e){
       return (e&&e.lengthComputable&&e.total)?(" "+Math.round(e.loaded/e.total*100)+"%"):"";
     }
-    ac.addEventListener("checking",function(){ show("checking cache..."); });
-    ac.addEventListener("downloading",function(){ show("downloading update..."); });
-    ac.addEventListener("progress",function(e){ show("caching update"+pct(e)); });
-    ac.addEventListener("noupdate",function(){ show("cache up to date"); });
-    ac.addEventListener("cached",function(){ show("cached"); });
+    ac.addEventListener("checking",function(){ show("Önbellek kontrol ediliyor..."); });
+    ac.addEventListener("downloading",function(){ show("Güncelleme indiriliyor..."); });
+    ac.addEventListener("progress",function(e){ show("Güncelleme kaydediliyor"+pct(e)); });
+    ac.addEventListener("noupdate",function(){ show("Önbellek güncel"); });
+    ac.addEventListener("cached",function(){ show("Önbelleğe kaydedildi"); });
     ac.addEventListener("updateready",function(){
       try{ ac.swapCache(); }catch(e){}
       if(!runInProgress()){
-        show("update cached - reloading...");
+        show("Güncelleme kaydedildi · Sayfa yenileniyor...");
         setTimeout(function(){ location.reload(); },900);
       }else{
-        show("update cached - reload after this run");
+        show("Güncelleme kaydedildi · İşlemden sonra sayfayı yenileyin");
       }
     });
-    ac.addEventListener("obsolete",function(){ show("cache obsolete"); });
+    ac.addEventListener("obsolete",function(){ show("Önbellek güncel değil"); });
     ac.addEventListener("error",function(){ show(""); });
     try{ ac.update(); }catch(e){}
   }
@@ -303,11 +303,11 @@ h1{margin:0 0 22px;font-size:30px;line-height:1.28;letter-spacing:0;color:#e5eff
         if(x.readyState!==4||x.status!==200)return;
         var m=/# build (\S+)/.exec(x.responseText);
         if(!m)return;
-        if(m[1]===BUILD){ if(!ac)show("up to date"); return; }
-        if(runInProgress()){ show("new build "+m[1]+" ready - UPDATE after this run"); return; }
+        if(m[1]===BUILD){ if(!ac)show("Güncel"); return; }
+        if(runInProgress()){ show("Yeni derleme "+m[1]+" hazır · İşlemden sonra güncelleyin"); return; }
         var last=0;
         try{ last=+(sessionStorage.getItem("fw1404_fresh")||0); }catch(e){}
-        if(last&&(Date.now()-last)<15000){ show("new build "+m[1]+" - press UPDATE"); return; }
+        if(last&&(Date.now()-last)<15000){ show("Yeni derleme "+m[1]+" · GÜNCELLE düğmesine basın"); return; }
         try{ sessionStorage.setItem("fw1404_fresh",""+Date.now()); }catch(e){}
         freshNav("new build "+m[1]+" - updating...");
       };
