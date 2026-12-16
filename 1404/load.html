@@ -1,122 +1,37 @@
 <!doctype html>
-<html lang="en" manifest="cache.appcache">
+<html lang="tr" manifest="cache.appcache">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>lf-za1</title>
-    <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { min-height: 100%; background: #000; color: #fff; font: 14px/1.7 "Courier New", Courier, monospace; }
-      #brand { padding: 16px 24px; border-bottom: 1px solid #1a1a1a; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #444; display:flex; align-items:center; }
-      #brand img { width:24px; height:24px; border-radius:50%; margin-right:12px; background:#fff; }
-
-      #spin { position: fixed; top: calc(50% + 20px); left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 4px solid #1a1a1a; border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
-      @keyframes spin { to { transform: rotate(360deg); } }
-
-      #msg { position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #f44; display: none; }
-
-      #success {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 18px;
-        text-align: center;
-        padding: 0 24px;
-      }
-      #success-check {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: #0f0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-      }
-      #success-check svg {
-        width: 38px;
-        height: 38px;
-        stroke: #000;
-        stroke-width: 3.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        fill: none;
-      }
-      #success-check svg polyline {
-        stroke-dasharray: 50;
-        stroke-dashoffset: 50;
-        animation: drawCheck 0.35s ease 0.3s forwards;
-      }
-      #success-label {
-        font-size: 22px;
-        font-weight: bold;
-        letter-spacing: .15em;
-        text-transform: uppercase;
-        color: #0f0;
-        animation: fadeUp 0.4s ease 0.2s both;
-      }
-      #success-sub {
-        font-size: 11px;
-        letter-spacing: .2em;
-        text-transform: uppercase;
-        color: #555;
-        animation: fadeUp 0.4s ease 0.35s both;
-      }
-      @keyframes popIn {
-        0%   { transform: scale(0); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-      }
-      @keyframes drawCheck {
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes fadeUp {
-        0%   { opacity: 0; transform: translateY(10px); }
-        100% { opacity: 1; transform: translateY(0); }
-      }
-
-      #wrap { padding: 0; }
-      #state, #out { display: none; }
-
-      body.done  #spin,
-      body.fail  #spin  { display: none; }
-
-      body.done  #success { display: flex; }
-      body.fail  #msg     { display: block; }
-
-      body.log   #spin,
-      body.log   #msg,
-      body.log   #success { display: none; }
-      body.log   #wrap    { padding: 24px; }
-      body.log   #state   { display: block; font-size: 16px; font-weight: bold; margin-bottom: 12px; letter-spacing: .1em; }
-      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #0a0a0a; border: 1px solid #1a1a1a; padding: 14px; height: calc(100vh - 110px); overflow: auto; }
-
-      .ok   { color: #0f0; }
-      .bad  { color: #f44; }
-      .warn { color: #fc0; }
-      code  { color: #fff; background: #222; padding: 2px 4px; }
-    </style>
+    <title>PS4 14.04 | Halkent Gaming Lounge</title>
+    <style>*{box-sizing:border-box}body{min-height:100vh;margin:0;background:#080f19;color:#e5eff9;font:16px/1.6 Arial,Helvetica,sans-serif;background-image:radial-gradient(ellipse at 15% 0%,#12334b,transparent 65%)}
+#brand{padding:22px 5%;border-bottom:1px solid #284052}.shell{max-width:740px;margin:48px auto 20px;padding:0 20px}.panel{padding:30px;border:1px solid #365271;border-radius:20px;background:#101d2b}
+h1{margin:0 0 12px;font-size:30px;line-height:1.2}.lede{color:#65dafa;font-size:13px;letter-spacing:2px;margin:0 0 12px;font-weight:bold}.byline{text-align:center;color:#acbed2;font-size:12px;padding:20px}.byline a{color:inherit}
+.hk-wordmark{position:relative;display:inline-block;vertical-align:middle;text-align:left;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;line-height:1;padding:3px 0 5px 19px;border:0}.hk-wordmark:before{content:"";position:absolute;left:2px;top:7px;width:4px;height:35px;background:#36c8f4;transform:skew(-13deg);box-shadow:6px 0 0 #ff7b25}.hk-wordmark .hk-name{display:block;font-size:30px;font-weight:900;font-style:italic;letter-spacing:3px;color:#55c8ef;text-shadow:0 2px 0 #123d58}.hk-wordmark .hk-lounge{display:flex;justify-content:space-between;margin-top:7px;padding-top:5px;border-top:1px solid #2e5266;font-size:11px;font-weight:900;color:#ff791e;text-shadow:0 0 8px rgba(255,121,30,.18)}
+@supports (-webkit-background-clip:text){.hk-wordmark .hk-name{background:linear-gradient(180deg,#c3f2ff 0%,#58c5ed 42%,#2194ce 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+@media(max-width:480px){#brand{padding:16px 5%}.shell{margin:22px auto 12px;padding:0 14px}.panel{padding:20px}h1{font-size:25px}.hk-wordmark{padding-left:16px}.hk-wordmark .hk-name{font-size:25px;letter-spacing:2px}.hk-wordmark:before{height:31px;width:3px}.byline{padding:14px}}
+.loader-panel{text-align:center;min-height:360px}.loader-panel .lede,.loader-panel h1{text-align:left}.load-stage{min-height:230px;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:17px;padding:18px 0}#loading{display:flex;align-items:center;flex-direction:column;gap:17px}#spin{width:46px;height:46px;border:4px solid #294457;border-top-color:#65def0;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#loading-label{margin:0;color:#a8deef;font-size:15px}
+#msg{display:none;padding:22px 16px;color:#ff9388;font-size:16px;overflow-wrap:anywhere}#success{display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:15px 0;text-align:center}#success-check{width:72px;height:72px;border-radius:50%;background:#94e6bb;display:flex;align-items:center;justify-content:center;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275) both}#success-check svg{width:38px;height:38px;stroke:#071523;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}#success-check svg polyline{stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .35s ease .3s forwards}#success-label{font-size:22px;font-weight:bold;color:#94e6bb;animation:fadeUp .4s ease .2s both}#success-sub{font-size:13px;color:#a8deef;animation:fadeUp .4s ease .35s both}@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes drawCheck{to{stroke-dashoffset:0}}@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+#state,#out{display:none}body.done #loading,body.fail #loading,body.log #loading{display:none}body.done #success{display:flex}body.fail #msg{display:block}body.log #msg,body.log #success{display:none}body.log .shell{max-width:1000px;margin-top:22px}body.log .load-stage{display:block;text-align:left;padding:10px 0}body.log #wrap{width:100%;text-align:left}body.log #state{display:block;font-size:16px;font-weight:bold;margin-bottom:12px;letter-spacing:.1em}body.log #out{display:block;white-space:pre-wrap;font:12px/1.5 "Courier New",Courier,monospace;background:#0a1521;border:1px solid #365271;border-radius:8px;padding:14px;height:calc(100vh - 220px);min-height:180px;overflow:auto}.ok{color:#94e6bb}.bad{color:#ff9388}.warn{color:#ffcc75}code{color:#e5eff9;background:#25394c;padding:2px 4px}@media(max-width:480px){.loader-panel{min-height:300px}.load-stage{min-height:190px}#success-label{font-size:20px}}</style>
   </head>
-  <body>zaidalamri-Andrew2007 | 13.XX - 14.04</div>
-
-    <div id="spin"></div>
-    <div id="msg">Restart your console</div>
-
-    <div id="success">
-      <div id="success-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="4,13 9,18 20,7" />
-        </svg>
-      </div>
-      <div id="success-label">Jailbreak Successful</div>
+  <body>
+<!-- Kaynak katkıları: zaidalamri-Andrew2007 -->
+<header id="brand"><span class="hk-wordmark" role="img" aria-label="Halkent Gaming Lounge"><span class="hk-name">HALKENT</span><span class="hk-lounge" aria-hidden="true"><span>G</span><span>A</span><span>M</span><span>I</span><span>N</span><span>G</span><span>&nbsp;</span><span>L</span><span>O</span><span>U</span><span>N</span><span>G</span><span>E</span></span></span></header>
+<div class="shell">
+  <main class="panel loader-panel">
+    <p class="lede">PS4 · SİSTEM SÜRÜMÜ 14.04</p>
+    <h1>İşlem durumu</h1>
+    <div class="load-stage">
+      <div id="loading"><div id="spin" aria-hidden="true"></div><p id="loading-label" role="status">İşlem devam ediyor...</p></div>
+      <div id="msg">Konsolunuzu yeniden başlatın.</div>
+      <div id="success"><div id="success-check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4,13 9,18 20,7" /></svg></div><div id="success-label">İşlem başarıyla tamamlandı</div></div>
+      <div id="wrap"><div id="state"></div><div id="out"></div></div>
     </div>
+  </main>
+</div>
+<p class="byline">Halkent Gaming Lounge · <a href="https://github.com/halkent/ps4/tree/main/1404">Kaynak kodu</a> · <a href="../">Sürüm seçimi</a></p>
 
-    <div id="wrap"><div id="state"></div><div id="out"></div></div>
-
-    <script>
+<script>
       var rawQuery = location.search || location.hash.slice(1);
       var urlParams = new URLSearchParams(rawQuery);
       var payload = urlParams.get("payload");
@@ -238,7 +153,7 @@
 
       function loaderError() {
         document.body.className = "fail";
-        var m = "Loader files unavailable. Reconnect Wi-Fi and reload index.html to refresh the cache.";
+        var m = "Yükleyici dosyaları kullanılamıyor. İnternet bağlantısını kontrol edip önbelleği yenilemek için ana sayfayı yeniden açın.";
         document.getElementById("msg").textContent = m;
         if (typeof window.__grSendWebhook === "function") {
           try {

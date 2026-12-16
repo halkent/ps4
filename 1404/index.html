@@ -1,71 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" manifest="cache.appcache">
+<html lang="tr" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
-<title>lf-za1</title>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:#fff;
-  font:14px/1.7 "Courier New",Courier,monospace;
-  display:flex;align-items:center;justify-content:center}
-#w{width:100%;max-width:520px;padding:0 24px}
-
-.brand{font-size:12px;letter-spacing:.3em;text-transform:uppercase;
-  color:#444;margin-bottom:24px;display:flex;align-items:center;}
-.brand img{width:24px;height:24px;border-radius:50%;margin-right:12px;}
-
-hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
-.row{display:flex;justify-content:space-between;min-height:24px;
-  align-items:baseline;gap:8px}
-.lbl{color:#555;white-space:nowrap;min-width:80px}
-.val{text-align:right;word-break:break-all}
-
-.ok{color:#0f0}
-.warn{color:#fc0}
-.err{color:#f44}
-.dim{color:#444}
-
-#picker{margin-top:26px;display:none}
-.ptitle{font-size:11px;letter-spacing:.25em;text-transform:uppercase;
-  color:#555;margin-bottom:14px;text-align:center;}
-.btns{display:flex;gap:12px}
-.btn{flex:1;padding:14px 0;background:#fff;color:#000;border:none;
-  font:bold 13px/1 "Courier New",Courier,monospace;
-  cursor:pointer;text-transform:uppercase;letter-spacing:.1em;
-  text-align:center;}
-.btn:hover:not(:disabled){background:#ccc}
-.btn.ghost{background:#000;color:#fff;border:1px solid #333}
-.btn.ghost:hover:not(:disabled){border-color:#666;color:#ccc}
-
-.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled) { outline: 2px solid #0078d7; outline-offset: 2px; }
-
-.btn:disabled {
-  background: #1a1a1a;
-  color: #555;
-  border-color: #1a1a1a;
-  cursor: not-allowed;
-}
-
-#note{margin-top:18px;font-size:11px;color:#444;min-height:18px;text-align:center;}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PS4 14.04 | Halkent Gaming Lounge</title>
+<style>*{box-sizing:border-box}body{min-height:100vh;margin:0;background:#080f19;color:#e5eff9;font:16px/1.6 Arial,Helvetica,sans-serif;background-image:radial-gradient(ellipse at 15% 0%,#12334b,transparent 65%)}
+#brand{padding:22px 5%;border-bottom:1px solid #284052}.shell{max-width:740px;margin:48px auto 20px;padding:0 20px}.panel{padding:30px;border:1px solid #365271;border-radius:20px;background:#101d2b}
+h1{margin:0 0 12px;font-size:30px;line-height:1.2}.lede{color:#65dafa;font-size:13px;letter-spacing:2px;margin:0 0 12px;font-weight:bold}.byline{text-align:center;color:#acbed2;font-size:12px;padding:20px}.byline a{color:inherit}
+.hk-wordmark{position:relative;display:inline-block;vertical-align:middle;text-align:left;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;line-height:1;padding:3px 0 5px 19px;border:0}.hk-wordmark:before{content:"";position:absolute;left:2px;top:7px;width:4px;height:35px;background:#36c8f4;transform:skew(-13deg);box-shadow:6px 0 0 #ff7b25}.hk-wordmark .hk-name{display:block;font-size:30px;font-weight:900;font-style:italic;letter-spacing:3px;color:#55c8ef;text-shadow:0 2px 0 #123d58}.hk-wordmark .hk-lounge{display:flex;justify-content:space-between;margin-top:7px;padding-top:5px;border-top:1px solid #2e5266;font-size:11px;font-weight:900;color:#ff791e;text-shadow:0 0 8px rgba(255,121,30,.18)}
+@supports (-webkit-background-clip:text){.hk-wordmark .hk-name{background:linear-gradient(180deg,#c3f2ff 0%,#58c5ed 42%,#2194ce 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}}
+@media(max-width:480px){#brand{padding:16px 5%}.shell{margin:22px auto 12px;padding:0 14px}.panel{padding:20px}h1{font-size:25px}.hk-wordmark{padding-left:16px}.hk-wordmark .hk-name{font-size:25px;letter-spacing:2px}.hk-wordmark:before{height:31px;width:3px}.byline{padding:14px}}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-height:38px;padding:8px 0;border-bottom:1px solid #263b50}.lbl{color:#a8bcd0;flex-shrink:0;font-size:14px}.val{color:#e5eff9;text-align:right;overflow-wrap:anywhere;font-weight:bold;font-size:14px}.ok{color:#94e6bb}.warn{color:#ffcc75}.err{color:#ff9388}.dim{color:#a8deef}
+hr{border:0;border-top:1px solid #365271;margin:20px 0}#picker{display:none;margin-top:22px}.ptitle{font-size:14px;color:#bfe4f1;font-weight:bold;margin:0 0 12px}.btns{display:flex;gap:12px}.btn{flex:1;min-height:50px;background:#65def0;color:#071523;border:1px solid #65def0;border-radius:8px;padding:14px 18px;font:bold 16px/1.2 Arial,sans-serif;cursor:pointer;text-align:center}.btn.ghost{background:#152b3e;color:#e5eff9;border-color:#466b85}.btn:hover:not(:disabled){filter:brightness(1.1)}.btn:focus:not(:disabled),.btn.ghost:focus:not(:disabled){outline:3px solid #e5eff9;outline-offset:4px}.btn:disabled{background:#1a2a38;color:#7990a4;border-color:#34485b;cursor:not-allowed}#note{font-size:13px;color:#c2cfdd;margin-top:16px;min-height:18px;text-align:center}#note:empty{display:none}
+@media(max-width:480px){.row{gap:8px;min-height:34px}.lbl,.val{font-size:13px}.btn{font-size:14px;padding:13px 10px}.ptitle{font-size:13px}.btns{gap:10px}}</style>
 </head>
 <body>
-<div id="w">
-  <div class="brand">
-    zaidalamri-andrew2007 | 13.XX - 14.04
-  </div>
-  <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
-  <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
-  <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
-  <div class="row"><span class="lbl">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
-  <hr>
-
-  <div id="picker">
-    <div class="ptitle" id="picker-title">Ready</div>
-    <div class="btns" id="btn-container"></div>
-  </div>
-  <div id="note"></div>
+<!-- Kaynak katkıları: zaidalamri-andrew2007 -->
+<header id="brand"><span class="hk-wordmark" role="img" aria-label="Halkent Gaming Lounge"><span class="hk-name">HALKENT</span><span class="hk-lounge" aria-hidden="true"><span>G</span><span>A</span><span>M</span><span>I</span><span>N</span><span>G</span><span>&nbsp;</span><span>L</span><span>O</span><span>U</span><span>N</span><span>G</span><span>E</span></span></span></header>
+<div class="shell">
+  <main class="panel" id="w">
+    <p class="lede">PS4 · SİSTEM SÜRÜMÜ 14.04</p>
+    <h1>GoldHEN / HEN</h1>
+    <div class="row"><span class="lbl">Sistem sürümü</span><span class="val" id="v-fw">Algılanıyor...</span></div>
+    <div class="row"><span class="lbl">Destek durumu</span><span class="val" id="v-sup">&mdash;</span></div>
+    <div class="row"><span class="lbl">İşlem durumu</span><span class="val" id="v-st">Sistem sürümü algılanıyor...</span></div>
+    <div class="row"><span class="lbl">Önbellek</span><span class="val" id="v-cache">&mdash;</span></div>
+    <hr>
+    <div id="picker"><div class="ptitle" id="picker-title">Hazır</div><div class="btns" id="btn-container"></div></div>
+    <div id="note"></div>
+  </main>
 </div>
+<p class="byline">Halkent Gaming Lounge · <a href="https://github.com/halkent/ps4/tree/main/1404">Kaynak kodu</a> · <a href="../">Sürüm seçimi</a></p>
 
 <script>
 (function () {
@@ -114,11 +78,11 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     var forced = params.get("force") === "1";
     var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
 
-    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
-    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+    set("v-fw", key || "PS4 algılanmadı", key ? "ok" : "err");
+    set("v-sup", supported ? "Destekleniyor" : "Desteklenmiyor", supported ? "ok" : "err");
 
     function go(payload) {
-        setState("Loading jailbreak...", "warn");
+        setState("İşlem yükleniyor...", "warn");
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         if (payload) options.set("payload", payload);
         var query = options.toString();
@@ -134,18 +98,18 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
         container.innerHTML = "";
 
         if (!isSupported) {
-            setState("Unsupported firmware", "err");
-            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+            setState("Desteklenmeyen sistem sürümü", "err");
+            ptitle.textContent = "Desteklenmiyor (" + (key || "bilinmiyor") + ")";
 
             var btn = document.createElement("button");
             btn.className = "btn ghost";
-            btn.textContent = "Run Anyway";
+            btn.textContent = "Yine de çalıştır";
             btn.onclick = function () { go(); };
             container.appendChild(btn);
             btn.focus();
         } else {
-            setState("Ready", "ok");
-            ptitle.textContent = "Choose Payload (Press X)";
+            setState("Hazır", "ok");
+            ptitle.textContent = "Seçiminizi yapın (X tuşu)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
@@ -194,18 +158,18 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     }
 
     function promptReload() {
-        setState("Update Ready", "warn");
+        setState("Güncelleme hazır", "warn");
         var picker = $("picker");
         var container = $("btn-container");
         var ptitle = $("picker-title");
 
         picker.style.display = "block";
-        ptitle.textContent = "Cache Updated";
+        ptitle.textContent = "Önbellek güncellendi";
         container.innerHTML = "";
 
         var btn = document.createElement("button");
         btn.className = "btn";
-        btn.textContent = "Reload Page";
+        btn.textContent = "Sayfayı yenile";
         btn.onclick = function () { location.reload(); };
         container.appendChild(btn);
         btn.focus();
@@ -214,31 +178,31 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     var ac = window.applicationCache;
 
     function cacheReady() {
-        setCache("cached -- offline ready", true);
+        setCache("Önbellek tamamlandı · Çevrimdışı kullanıma hazır", true);
         showPicker(supported);
     }
     function cacheError() {
         if (ac.status === ac.IDLE) return cacheReady();
-        setCache("cache unavailable -- reconnect and reload", false);
+        setCache("Önbellek kullanılamıyor · Bağlantıyı kontrol edip sayfayı yenileyin", false);
         showPicker(supported);
     }
     function cacheUpdated() {
         try { ac.swapCache(); } catch (e) {}
-        setCache("update downloaded", true);
+        setCache("Güncelleme indirildi", true);
         promptReload();
     }
     function cacheDownloading() {
-        setCache("caching for offline...", false);
+        setCache("Çevrimdışı kullanım için kaydediliyor...", false);
         $("picker").style.display = "none";
     }
 
     if (!ac) {
-        setCache("offline caching not supported", false);
+        setCache("Çevrimdışı önbellek desteklenmiyor", false);
         showPicker(supported);
     } else {
         ac.addEventListener("downloading", cacheDownloading, false);
         ac.addEventListener("progress", function (e) {
-            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+            if (e && e.total) setCache("Kaydediliyor " + Math.round(e.loaded / e.total * 100) + "%", false);
         }, false);
         ac.addEventListener("cached",      cacheReady,    false);
         ac.addEventListener("noupdate",    cacheReady,    false);
@@ -250,7 +214,7 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
         else if (ac.status === ac.IDLE)         cacheReady();
         else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
         else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
-        else setCache("checking cache...", false);
+        else setCache("Önbellek kontrol ediliyor...", false);
     }
 })();
 </script>
