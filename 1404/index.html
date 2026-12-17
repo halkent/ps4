@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" manifest="cache.appcache">
+<html lang="tr" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
-<title>lf-za1</title>
+<title>PS4 14.04 | Halkent Gaming Lounge</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;color:#fff;
@@ -47,21 +47,34 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
 }
 
 #note{margin-top:18px;font-size:11px;color:#444;min-height:18px;text-align:center;}
+
+/* Halkent Gaming Lounge - arayuz temasi */
+html,body{background:#080f19;color:#e5eff9;font:16px/1.6 Arial,Helvetica,sans-serif}
+body{background-image:radial-gradient(ellipse at 15% 0%,#12334b,transparent 65%)}
+#w{width:90%;max-width:700px;padding:30px;border:1px solid #365271;border-radius:20px;background:#101d2b;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.brand{display:block;color:#55c8ef;font-size:30px;font-weight:900;font-style:italic;letter-spacing:2px;border-left:6px solid #ff791e;padding-left:14px;margin-bottom:22px;line-height:1.1}
+.brand small{display:block;margin-top:7px;color:#ff791e;font-size:12px;letter-spacing:2px;font-style:normal}
+.row{background:#142437;border:1px solid #284052;border-radius:9px;margin:8px 0;padding:9px 12px;min-height:42px}
+.lbl{color:#a8b9c9;font-weight:bold}.val{color:#edf5fb}
+hr{border-top-color:#284052}.ok{color:#68e6a6}.warn{color:#ffbf69}.err{color:#ff7770}.dim{color:#93a9bb}
+.ptitle{color:#65dafa;font-weight:bold;font-size:13px}.btn{background:#ff791e;color:#10141a;border:1px solid #ff9d54;border-radius:12px;font:800 15px/1.2 Arial,sans-serif;padding:16px 8px}
+.btn:hover:not(:disabled){background:#ff9d54}.btn.ghost{background:#17283a;color:#e5eff9;border-color:#365271}.btn.ghost:hover:not(:disabled){border-color:#55c8ef;color:#55c8ef}.btn:focus:not(:disabled),.btn.ghost:focus:not(:disabled){outline:2px solid #55c8ef}.btn:disabled{background:#253447;color:#7d93aa;border-color:#365271}#note{color:#a8b9c9;font-size:13px}
 </style>
 </head>
 <body>
 <div id="w">
   <div class="brand">
-    zaidalamri-andrew2007 | 13.XX - 14.04
+    HALKENT <small>GAMING LOUNGE · PS4 14.04</small>
+    <!-- Kaynak: zaidalamri-andrew2007 -->
   </div>
-  <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
-  <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
-  <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
-  <div class="row"><span class="lbl">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <div class="row"><span class="lbl">Yazılım sürümü</span><span class="val" id="v-fw">Algılanıyor...</span></div>
+  <div class="row"><span class="lbl">Destek</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl">Durum</span><span class="val" id="v-st">Yazılım sürümü algılanıyor...</span></div>
+  <div class="row"><span class="lbl">Önbellek</span><span class="val" id="v-cache">&mdash;</span></div>
   <hr>
 
   <div id="picker">
-    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="ptitle" id="picker-title">Hazır</div>
     <div class="btns" id="btn-container"></div>
   </div>
   <div id="note"></div>
@@ -114,11 +127,11 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     var forced = params.get("force") === "1";
     var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
 
-    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
-    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+    set("v-fw", key || "PS4 algılanamadı", key ? "ok" : "err");
+    set("v-sup", supported ? "Destekleniyor" : "Desteklenmiyor", supported ? "ok" : "err");
 
     function go(payload) {
-        setState("Loading jailbreak...", "warn");
+        setState("İşlem yükleniyor...", "warn");
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         if (payload) options.set("payload", payload);
         var query = options.toString();
@@ -134,18 +147,18 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
         container.innerHTML = "";
 
         if (!isSupported) {
-            setState("Unsupported firmware", "err");
-            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+            setState("Desteklenmeyen yazılım sürümü", "err");
+            ptitle.textContent = "Desteklenmiyor (" + (key || "Bilinmiyor") + ")";
 
             var btn = document.createElement("button");
             btn.className = "btn ghost";
-            btn.textContent = "Run Anyway";
+            btn.textContent = "Yine de devam et";
             btn.onclick = function () { go(); };
             container.appendChild(btn);
             btn.focus();
         } else {
-            setState("Ready", "ok");
-            ptitle.textContent = "Choose Payload (Press X)";
+            setState("Hazır", "ok");
+            ptitle.textContent = "Seçiminizi yapın (X tuşuna basın)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
@@ -194,18 +207,18 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     }
 
     function promptReload() {
-        setState("Update Ready", "warn");
+        setState("Güncelleme hazır", "warn");
         var picker = $("picker");
         var container = $("btn-container");
         var ptitle = $("picker-title");
 
         picker.style.display = "block";
-        ptitle.textContent = "Cache Updated";
+        ptitle.textContent = "Önbellek güncellendi";
         container.innerHTML = "";
 
         var btn = document.createElement("button");
         btn.className = "btn";
-        btn.textContent = "Reload Page";
+        btn.textContent = "Sayfayı yenile";
         btn.onclick = function () { location.reload(); };
         container.appendChild(btn);
         btn.focus();
@@ -214,31 +227,31 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
     var ac = window.applicationCache;
 
     function cacheReady() {
-        setCache("cached -- offline ready", true);
+        setCache("Önbelleğe kaydedildi · Çevrimdışı kullanıma hazır", true);
         showPicker(supported);
     }
     function cacheError() {
         if (ac.status === ac.IDLE) return cacheReady();
-        setCache("cache unavailable -- reconnect and reload", false);
+        setCache("Önbellek kullanılamıyor · Bağlanıp sayfayı yenileyin", false);
         showPicker(supported);
     }
     function cacheUpdated() {
         try { ac.swapCache(); } catch (e) {}
-        setCache("update downloaded", true);
+        setCache("Güncelleme indirildi", true);
         promptReload();
     }
     function cacheDownloading() {
-        setCache("caching for offline...", false);
+        setCache("Çevrimdışı kullanım için kaydediliyor...", false);
         $("picker").style.display = "none";
     }
 
     if (!ac) {
-        setCache("offline caching not supported", false);
+        setCache("Çevrimdışı önbellekleme desteklenmiyor", false);
         showPicker(supported);
     } else {
         ac.addEventListener("downloading", cacheDownloading, false);
         ac.addEventListener("progress", function (e) {
-            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+            if (e && e.total) setCache("Önbelleğe alınıyor " + Math.round(e.loaded / e.total * 100) + "%", false);
         }, false);
         ac.addEventListener("cached",      cacheReady,    false);
         ac.addEventListener("noupdate",    cacheReady,    false);
@@ -250,7 +263,7 @@ hr{border:none;border-top:1px solid #1a1a1a;margin:14px 0}
         else if (ac.status === ac.IDLE)         cacheReady();
         else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
         else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
-        else setCache("checking cache...", false);
+        else setCache("Önbellek kontrol ediliyor...", false);
     }
 })();
 </script>
