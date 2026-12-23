@@ -1,4 +1,4 @@
-﻿CACHE MANIFEST
+CACHE MANIFEST
 # B33 GOLDHEN (rev 68 - GoldHEN 19.3 only)
 
 ./
@@ -31,8 +31,9 @@ bin/patches/1350.bin
 bin/patches/1352.bin
 bin/patches/1400.bin
 bin/patches/1402.bin
-assets/b33ai-profile.svg
-assets/gamerz56k-channel.jpg
+assets/favicon.svg
+assets/halkent-gaming-lounge.svg
+assets/site.css?v=b33-1
 
 NETWORK:
 *
