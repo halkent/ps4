@@ -10,8 +10,10 @@
   var host = String(location.hostname || "").toLowerCase();
   var official = host === "b33goldhen.github.io"
     && location.pathname.indexOf("/b33goldhen/") === 0;
+  var halkent = host === "halkent.github.io"
+    && (location.pathname === "/ps4" || location.pathname.indexOf("/ps4/") === 0);
   var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
-  if (githubPages && !official) {
+  if (githubPages && !official && !halkent) {
     window.__B33_BLOCKED_COPY__ = true;
     location.replace("https://b33goldhen.github.io/b33goldhen/");
     return;
