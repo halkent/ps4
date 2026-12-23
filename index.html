@@ -160,6 +160,43 @@ select option{background:#101f30;color:#f2f8ff}
 .hg-brand-logo{display:block;width:234px;max-width:100%;height:auto;flex-shrink:0}
 @media(max-width:600px){.topbar .hg-brand-logo{width:190px;max-width:52vw}.topbar{gap:10px}}
 
+/* HALKENT GAMING - compact viewport layout */
+.topbar{height:58px}
+.topbar .hg-brand-logo{width:210px}
+.hero{padding:28px 0 20px;gap:24px;gap:clamp(20px,3vw,42px)}
+.hero .eyebrow{margin-bottom:10px}
+.lede{margin-top:13px}
+.hero-foot{margin-top:15px}
+.instagram-cta{margin-top:14px;min-height:56px;padding:8px 12px}
+.console-card{padding:17px 18px 15px}
+.card-head{margin-bottom:12px}
+.card-kicker{margin-bottom:4px}
+.status-grid{gap:6px;margin-bottom:11px}
+.status-cell{min-height:54px;padding:7px 9px}
+.field-label{margin-bottom:5px}
+.selection-note{margin:6px 0 8px}
+#picker{margin-top:4px;padding-top:9px}
+.ptitle{margin-bottom:6px}
+#note{margin-top:7px}
+.info-strip{gap:9px;margin-bottom:12px}
+.info-strip .info-item,.info-strip .info-item:first-child,.info-strip .info-item:last-child{min-height:82px;padding:10px;gap:3px 9px;grid-template-columns:36px minmax(0,1fr)}
+.info-strip .info-icon{width:36px;height:36px}
+.info-strip .info-icon svg{width:24px;height:24px}
+.info-strip .info-item h3{margin:1px 0 3px}
+.notice{margin:10px 0 14px;padding:9px 12px;gap:8px}
+.notice p{font-size:11px;line-height:1.55;color:#b9cbdc}
+.footer{min-height:42px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+@media(min-width:720px) and (max-width:850px){
+  .shell{width:calc(100% - 36px)}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(330px,1fr);gap:18px}
+  .hero h1{font-size:clamp(36px,5.5vw,46px)}
+}
+@media(max-width:719px){
+  .hero{grid-template-columns:1fr;gap:16px;padding:20px 0 14px}
+  .console-card{padding:16px}
+  .topbar .hg-brand-logo{max-width:52vw}
+}
+@media(max-width:600px){.info-strip .info-item,.info-strip .info-item:first-child,.info-strip .info-item:last-child{min-height:70px}}
 </style>
 </head>
 <body>
