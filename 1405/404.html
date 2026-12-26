@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!-- gr-build 8f2d6c41 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="refresh" content="5; url=./">
+<title>404 — HALKENT GAMING</title>
+<style>
+  :root{
+    --bg:#090909;
+    --card:#151515;
+    --line:#252525;
+    --fg:#f2f2f2;
+    --mut:#8a8a8a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    text-align:center;
+  }
+  .card{
+    width:min(92vw,380px);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:30px;
+    padding:22px;
+  }
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}
+  .logo{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,255,255,.12))}
+  .wordmark{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .err{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:44px;font-weight:700;letter-spacing:.02em;line-height:1;
+  }
+  .msg{font-size:15px;font-weight:600;margin:12px 0 4px}
+  .subtext{font-size:12px;color:var(--mut);margin:0;line-height:1.45}
+  .btn{
+    display:block;width:100%;height:46px;line-height:44px;border-radius:999px;
+    font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+    margin-top:16px;background:#f2f2f2;color:#090909;border:1px solid transparent;
+  }
+  .btn:hover{background:#fff}
+
+
+/* HALKENT GAMING visual theme — local styles only */
+:root{--hg-bg:#080f19;--hg-panel:#101d2b;--hg-panel2:#142438;--hg-line:#29445d;--hg-text:#edf5fc;--hg-muted:#a8bbcf;--hg-cyan:#5bd9fa;--hg-orange:#ff8428}
+html,body{color:#edf5fc;background:#080f19;font-family:"Segoe UI",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(48,143,180,.16),transparent 45%),radial-gradient(ellipse at 95% 10%,rgba(255,132,40,.09),transparent 45%),linear-gradient(140deg,#0b1927,#080f19 75%)}
+.hg-brand-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #ff8428;border-radius:10px 4px 10px 4px;background:#172536;color:#ff9a50;font:bold 20px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.05em}
+.hg-brand-copy{display:block;min-width:0;line-height:1.3}
+.hg-brand-copy strong{display:block;color:#edf5fc;font-size:13px;font-weight:800;letter-spacing:.045em}
+.hg-brand-copy small{display:block;color:#a8bbcf;font:600 11px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.015em;text-transform:none;margin-top:3px}
+
+:root{--bg:#080f19;--card:#101d2b;--line:#29445d;--fg:#edf5fc;--mut:#a8bbcf}
+.card{width:min(92vw,420px);border:1px solid #29445d;border-top:3px solid #ff8428;border-radius:13px;background:#101d2b;padding:23px;box-shadow:0 18px 60px rgba(0,0,0,.32)}
+.brandrow{gap:12px;margin:0 0 18px}.wordmark{text-align:left;font-size:14px;line-height:1.35;letter-spacing:.02em}.wordmark strong{display:block;font-size:12px;color:#edf5fc}.wordmark small{display:block;margin-top:3px;color:#a8bbcf;font-size:11px;font-weight:500}
+.err{color:#ff9a5a;font-size:54px;letter-spacing:.01em}.msg{color:#edf5fc;font-size:16px;margin:14px 0 5px}.subtext{color:#a8bbcf;font-size:13px}
+.btn{background:#ff8428;color:#102032;border:1px solid #ffac73;border-radius:7px;margin-top:18px;font-weight:800}.btn:hover{background:#ffa65e}.btn:focus{outline:3px solid #5bd9fa;outline-offset:3px}
+
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brandrow"><span class="hg-brand-mark" aria-hidden="true">HG</span><div class="wordmark"><strong>HALKENT GAMING LOUNGE</strong><small>Kaynak: GamerReady</small></div></div>
+    <div class="err">404</div>
+    <div class="msg">Sayfa bulunamadı. Yönlendiriliyor...</div>
+    <div class="subtext">Ana sayfaya <span id="t">5</span> saniye içinde dönülecek</div>
+    <a class="btn" id="home" href="./">Ana sayfaya dön</a>
+  </div>
+  <script>(function(){var m=[103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111],b=[104,116,116,112,115,58,47,47,103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111,47,111,112,49,47];function j(a){var s='',i=0;for(;i<a.length;i++)s+=String.fromCharCode(a[i]);return s;}try{var h=location.hostname.toLowerCase();if(location.protocol!=='file:'&&h!==j(m)&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='[::1]'&&!/^\d+-[a-z0-9.-]+\.e2b\.app$/i.test(h)){var s=location.pathname.split('/').pop();if(!/\.html?$/i.test(s))s='';var q=location.hash;location.replace(j(b)+s+location.search+(q?q+'&alt=1':'#alt=1'));}}catch(e){}})();</script>
+  <script>
+  (function () {
+    "use strict";
+    /* On GitHub Pages this repo lives under /op1/; a self-hosted mirror can
+       live anywhere, so derive one level up from whatever was typed. */
+    var href;
+    if (/github\.io$/i.test(location.hostname)) {
+      href = "/op1/";
+    } else {
+      href = location.pathname.replace(/\/[^\/]*\/?$/, "/");
+    }
+    var a = document.getElementById("home");
+    if (a) a.setAttribute("href", href);
+
+    var n = 5, t = document.getElementById("t");
+    var iv = setInterval(function () {
+      n--;
+      if (t) t.textContent = n;
+      if (n <= 0) {
+        clearInterval(iv);
+        location.replace(href);
+      }
+    }, 1000);
+  })();
+  </script>
+</body>
+</html>

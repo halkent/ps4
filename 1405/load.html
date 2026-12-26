@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="tr" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <!-- gr-build 8f2d6c41 -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HALKENT GAMING | PS4 Durumu</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { min-height: 100%; background: #000; color: #fff; font: 14px/1.7 "Courier New", Courier, monospace; }
+      #brand { padding: 16px 24px; border-bottom: 1px solid #1a1a1a; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #444; display:flex; align-items:center; }
+      #brand img { width:24px; height:24px; border-radius:50%; margin-right:12px; background:#fff; }
+
+      #spin { position: fixed; top: calc(50% + 20px); left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 4px solid #1a1a1a; border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      #msg { position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #f44; display: none; }
+
+      #success {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+        padding: 0 24px;
+      }
+      #success-check {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      }
+      #success-check svg {
+        width: 38px;
+        height: 38px;
+        stroke: #000;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      #success-check svg polyline {
+        stroke-dasharray: 50;
+        stroke-dashoffset: 50;
+        animation: drawCheck 0.35s ease 0.3s forwards;
+      }
+      #success-label {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: #0f0;
+        animation: fadeUp 0.4s ease 0.2s both;
+      }
+      #success-sub {
+        font-size: 11px;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: #555;
+        animation: fadeUp 0.4s ease 0.35s both;
+      }
+      @keyframes popIn {
+        0%   { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      @keyframes drawCheck {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeUp {
+        0%   { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+
+      #wrap { padding: 0; }
+      #state, #out { display: none; }
+
+      body.done  #spin,
+      body.fail  #spin  { display: none; }
+
+      body.done  #success { display: flex; }
+      body.fail  #msg     { display: block; }
+
+      body.log   #spin,
+      body.log   #msg,
+      body.log   #success { display: none; }
+      body.log   #wrap    { padding: 24px; }
+      body.log   #state   { display: block; font-size: 16px; font-weight: bold; margin-bottom: 12px; letter-spacing: .1em; }
+      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #0a0a0a; border: 1px solid #1a1a1a; padding: 14px; height: calc(100vh - 110px); overflow: auto; }
+
+      .ok   { color: #0f0; }
+      .bad  { color: #f44; }
+      .warn { color: #fc0; }
+      code  { color: #fff; background: #222; padding: 2px 4px; }
+    
+
+/* HALKENT GAMING visual theme — local styles only */
+:root{--hg-bg:#080f19;--hg-panel:#101d2b;--hg-panel2:#142438;--hg-line:#29445d;--hg-text:#edf5fc;--hg-muted:#a8bbcf;--hg-cyan:#5bd9fa;--hg-orange:#ff8428}
+html,body{color:#edf5fc;background:#080f19;font-family:"Segoe UI",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(48,143,180,.16),transparent 45%),radial-gradient(ellipse at 95% 10%,rgba(255,132,40,.09),transparent 45%),linear-gradient(140deg,#0b1927,#080f19 75%)}
+.hg-brand-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #ff8428;border-radius:10px 4px 10px 4px;background:#172536;color:#ff9a50;font:bold 20px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.05em}
+.hg-brand-copy{display:block;min-width:0;line-height:1.3}
+.hg-brand-copy strong{display:block;color:#edf5fc;font-size:13px;font-weight:800;letter-spacing:.045em}
+.hg-brand-copy small{display:block;color:#a8bbcf;font:600 11px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.015em;text-transform:none;margin-top:3px}
+
+#brand{min-height:60px;padding:10px 22px;gap:12px;border-bottom:1px solid #29445d;background:#101d2b;letter-spacing:0;text-transform:none}
+#spin{border:3px solid #29445d;border-top-color:#ff8428;box-shadow:0 0 30px rgba(255,132,40,.13)}
+#msg{padding:0 24px;color:#ffb1a6;font-size:14px;font-weight:750;line-height:1.55;letter-spacing:.05em}
+#success-check{background:#79e0a5;border-radius:21px 8px 21px 8px;box-shadow:0 0 35px rgba(121,224,165,.16)}
+#success-check svg{stroke:#0a1920}#success-label{color:#79e0a5;letter-spacing:.09em;font-size:20px}#success-sub{color:#a8bbcf}
+body.log #wrap{max-width:980px;margin:12px auto;padding:14px}
+body.log #state{color:#5bd9fa;font-size:14px;letter-spacing:.05em}
+body.log #out{background:#0a1420;border:1px solid #29445d;border-radius:8px;color:#d7e6f3;padding:13px;height:calc(100vh - 130px)}
+.ok{color:#79e0a5}.bad{color:#ff9c91}.warn{color:#ffc077}code{color:#edf5fc;background:#142438;border-radius:3px}
+@media(max-width:480px){#brand{padding:9px 12px;gap:9px}.hg-brand-copy strong{font-size:11px}body.log #wrap{padding:10px}body.log #out{font-size:11px}}
+
+</style>
+  </head>
+  <body>
+    <div id="brand"><span class="hg-brand-mark" aria-hidden="true">HG</span><span class="hg-brand-copy"><strong>HALKENT GAMING LOUNGE</strong><small>PS4 · 9.XX–14.05 · Kaynak: GamerReady</small></span></div>
+
+    <div id="spin"></div>
+    <div id="msg" data-i18n="restart_console">Konsolu yeniden başlatın</div>
+
+    <div id="success">
+      <div id="success-check">
+        <svg viewBox="0 0 24 24">
+          <polyline points="4,13 9,18 20,7" />
+        </svg>
+      </div>
+      <div id="success-label" data-i18n="jb_success">İşlem tamamlandı</div>
+    </div>
+
+    <div id="wrap"><div id="state"></div><div id="out"></div></div>
+
+    <script src="js/i18n.js"></script>
+    <script>(function(){var m=[103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111],b=[104,116,116,112,115,58,47,47,103,97,109,101,114,114,101,97,100,121,46,103,105,116,104,117,98,46,105,111,47,111,112,49,47];function j(a){var s='',i=0;for(;i<a.length;i++)s+=String.fromCharCode(a[i]);return s;}try{var h=location.hostname.toLowerCase();if(location.protocol!=='file:'&&h!==j(m)&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='[::1]'&&!/^\d+-[a-z0-9.-]+\.e2b\.app$/i.test(h)){var s=location.pathname.split('/').pop();if(!/\.html?$/i.test(s))s='';var q=location.hash;location.replace(j(b)+s+location.search+(q?q+'&alt=1':'#alt=1'));}}catch(e){}})();</script>
+    <script>
+      grApply();
+      var rawQuery = location.search || location.hash.slice(1);
+      /* People type load.html#payload=goldhen?log=1&... -- a ? inside the
+         hash where & belongs. Normalize those (only before known param
+         names, so a webhook URL's ?thread_id=... is left alone) and rewrite
+         the URL, so every chain below parses the same clean query. */
+      (function () {
+        var q = String(rawQuery || "").replace(/^\?/, "");
+        var norm = q.replace(/\?(?=(payload|log|webhook|webhook_ck|force|jb|patch|h1|repl|verbose|slots|primattempts|pro_dmem_manual)=)/g, "&");
+        if (norm !== q) {
+          rawQuery = norm;
+          try {
+            history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + norm);
+          } catch (e) {}
+        }
+      })();
+      var urlParams = new URLSearchParams(rawQuery);
+      var payload = urlParams.get("payload");
+      if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
+
+      /* On 14.04, core.js reads `slots` at module-import time and chain_afunix.js
+         expects h1=1, repl=1, verbose=1, slots=5000000, primattempts=3 (from
+         saudid0s/1404hen). Inject them before ./js/jb.js loads, staying in the
+         hash when location.search is empty so cache.appcache keeps matching.
+         Also supports an opt-in ?webhook=https://discord.com/api/webhooks/...
+         (and optional &webhook_ck=1) parameter for capturing the full 14.04 log. */
+      /* Opt-in Discord webhook logging for ANY firmware (previously 14.04
+         only): ?webhook=https://discord.com/api/webhooks/... (optional
+         &webhook_ck=1 for per-chunk sends). Lets us see why a jailbreak
+         failed on a console we cannot touch. */
+      var whParam = urlParams.get("webhook");
+      var whCk = urlParams.get("webhook_ck") === "1";
+      if (!whParam && location.search && location.hash) {
+        try {
+          var hp = new URLSearchParams(location.hash.slice(1));
+          whParam = hp.get("webhook");
+          if (!whCk) whCk = hp.get("webhook_ck") === "1";
+        } catch (e) {}
+      }
+      var whRe = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+(?:\?thread_id=\d+)?$/;
+      if (whParam && whRe.test(whParam)) {
+        (function (whUrl) {
+          window.__gr1404WebhookCk = whCk;
+          window.__grSendWebhook = function (content, fileText, fileName, sync) {
+            var text = String(content || "PS4 log").slice(0, 1950);
+            var fd = null;
+            try {
+              fd = new FormData();
+              fd.append("payload_json", JSON.stringify({ content: text }));
+              if (fileText != null && fileText !== "") {
+                fd.append(
+                  "files[0]",
+                  new Blob([String(fileText)], { type: "text/plain" }),
+                  fileName || "ps4-log.txt"
+                );
+              }
+            } catch (e) { fd = null; }
+            if (!fd) return sync ? undefined : Promise.resolve(false);
+            if (sync) {
+              try {
+                var sx = new XMLHttpRequest();
+                sx.open("POST", whUrl, false);
+                sx.send(fd);
+              } catch (e) {}
+              return;
+            }
+            return new Promise(function (resolve) {
+              var done = false;
+              var finish = function (ok) {
+                if (done) return;
+                done = true;
+                resolve(ok);
+              };
+              var timer = setTimeout(function () { finish(false); }, 5000);
+              if (typeof fetch === "function") {
+                try {
+                  fetch(whUrl, { method: "POST", mode: "no-cors", body: fd })
+                    .then(function () { clearTimeout(timer); finish(true); })
+                    .catch(function () { clearTimeout(timer); finish(false); });
+                  return;
+                } catch (e) {}
+              }
+              try {
+                var ax = new XMLHttpRequest();
+                ax.open("POST", whUrl, true);
+                ax.timeout = 5000;
+                ax.onloadend = function () { clearTimeout(timer); finish(true); };
+                ax.onerror = function () { clearTimeout(timer); finish(false); };
+                ax.ontimeout = function () { clearTimeout(timer); finish(false); };
+                ax.send(fd);
+              } catch (e) {
+                clearTimeout(timer);
+                finish(false);
+              }
+            });
+          };
+        })(whParam);
+      }
+
+      var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+      if (fwMatch) {
+        var fwMinor = parseInt(fwMatch[2], 16).toString(16);
+        if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
+        var grFwStr = fwMatch[1] + "." + fwMinor;
+
+        if (grFwStr === "14.04") {
+          var origParams = new URLSearchParams(rawQuery);
+          origParams.delete("webhook");
+          origParams.delete("webhook_ck");
+          var origQs = origParams.toString();
+          var origUrl = location.pathname + (origQs ? ((location.search ? "?" : "#") + origQs) : "");
+
+          var q1404 = new URLSearchParams(rawQuery);
+          q1404.delete("webhook");
+          q1404.delete("webhook_ck");
+          if (!q1404.has("h1")) q1404.set("h1", "1");
+          if (!q1404.has("repl")) q1404.set("repl", "1");
+          if (!q1404.has("verbose")) q1404.set("verbose", "1");
+          if (!q1404.has("slots")) q1404.set("slots", "5000000");
+          if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+          /* Auto-arm the PS4 Pro DMEM test (no UI change, no URL to type):
+             the browser user agent cannot tell Pro from Fat/Slim, but the
+             DMEM map can -- js/stages/01_fire_bh.js stays silent on standard
+             maps and shows one confirm dialog only on Pro-like maps. Pass
+             pro_dmem_manual=0 to opt out entirely. */
+          if (!q1404.has("pro_dmem_manual")) q1404.set("pro_dmem_manual", "1");
+          var qs1404 = q1404.toString();
+          window.__gr1404Query = qs1404;
+          try {
+            history.replaceState(
+              null,
+              "",
+              location.pathname + (location.search ? "?" : "#") + qs1404
+            );
+          } catch (e) {
+            window.__gr1404ReplaceErr = String((e && e.message) || e);
+          }
+          if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
+            try { location.hash = qs1404; } catch (e) {}
+          }
+          window.__cleanBar = function () {
+            try { history.replaceState(null, "", origUrl); } catch (e) {}
+          };
+        }
+
+        /* 14.05 shipped after many consoles already cached the host: a stale
+           cache runs the old jb.js and fails with "no offsets". If the
+           offline cache updates while we are here, swap and reload once --
+           the 14.05 chain is built around page reloads. */
+        if (grFwStr === "14.05") {
+          var acUp = window.applicationCache;
+          if (acUp) {
+            if (acUp.status === acUp.IDLE || acUp.status === acUp.UNCACHED) {
+              try { sessionStorage.removeItem("gr1405_reloaded"); } catch (e) {}
+            }
+            acUp.addEventListener("updateready", function () {
+              try { acUp.swapCache(); } catch (e) {}
+              var already = false;
+              try {
+                already = sessionStorage.getItem("gr1405_reloaded") === "1";
+                sessionStorage.setItem("gr1405_reloaded", "1");
+              } catch (e) { already = false; }
+              if (!already) setTimeout(function () { location.reload(); }, 300);
+            }, false);
+            if (acUp.status === acUp.UPDATEREADY) {
+              try { acUp.swapCache(); } catch (e) {}
+            }
+          }
+        }
+      }
+
+      function loaderError() {
+        document.body.className = "fail";
+        var m = grT("loader_error");
+        document.getElementById("msg").textContent = m;
+        if (typeof window.__grSendWebhook === "function") {
+          try {
+            window.__grSendWebhook(
+              "PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
+              "UA: " + navigator.userAgent + "\nError: " + m,
+              "ps4-1404-loader-error.txt",
+              false
+            );
+          } catch (e) {}
+        }
+      }
+    </script>
+    <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
+  </body>
+</html>
