@@ -4,6 +4,7 @@ CACHE MANIFEST
 
 ./
 index.html
+durum.html
 load.html
 load.html?payload=goldhen
 load.html?payload=goldhen&log=1
