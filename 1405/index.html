@@ -6,25 +6,27 @@
   <meta name="theme-color" content="#0a0d0b" />
   <title>B33 GOLDHEN | 14.05</title>
   <script>
-  (function () {
-    var host = String(location.hostname || "").toLowerCase();
-    var official = host === "b33goldhen.github.io"
-      && location.pathname.indexOf("/b33goldhen/") === 0;
-    var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
-    if (githubPages && !official) {
-      window.__B33_BLOCKED_COPY__ = true;
-      location.replace("https://b33goldhen.github.io/b33goldhen/");
-      return;
-    }
-    if (!official) return;
-    window.goatcounter = { path: function (path) { return location.host + path; } };
-    var script = document.createElement("script");
-    script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
-    script.async = true;
-    script.src = "https://gc.zgo.at/count.js";
-    document.head.appendChild(script);
-  })();
-  </script>
+(function () {
+  var host = String(location.hostname || "").toLowerCase();
+  var official = host === "b33goldhen.github.io"
+    && location.pathname.indexOf("/b33goldhen/") === 0;
+  var halkent = host === "halkent.github.io"
+    && (location.pathname === "/ps4" || location.pathname.indexOf("/ps4/") === 0);
+  var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
+  if (githubPages && !official && !halkent) {
+    window.__B33_BLOCKED_COPY__ = true;
+    location.replace("https://b33goldhen.github.io/b33goldhen/");
+    return;
+  }
+  if (!official) return;
+  window.goatcounter = { path: function (path) { return location.host + path; } };
+  var script = document.createElement("script");
+  script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(script);
+})();
+</script>
   <style>
     :root{color-scheme:dark;--bg:#0a0d0b;--panel:#111613;--line:#273128;--text:#eff4ed;--muted:#889288;--lime:#c8f079;--gold:#e4c96f;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
     *{box-sizing:border-box}html,body{min-height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -58,14 +60,14 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
   </style>
 </head><body class="log">
-  <header id="brand"><span class="brand-mark" aria-hidden="true"><span>B33</span></span><span>B33 <b>GOLDHEN</b></span><span class="brand-sep">PS4 SİSTEM MERKEZİ · 14.05</span></header>
+  <header id="brand"><span class="brand-mark" aria-hidden="true"><span>HALKENT</span></span><span>GAMING <b>GOLDHEN</b></span><span class="brand-sep">PS4 SİSTEM MERKEZİ · 14.05</span></header>
   <div id="spin" role="status" aria-label="Başlatıcı çalışıyor"></div>
   <div id="loader-hint">Yükleniyor · sayfayı yenilemeyin</div>
   <div id="msg" role="alert">Konsolu yeniden başlat</div>
   <div id="success" role="status">
     <div id="success-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7" /></svg></div>
     <div id="success-label">Başlatma tamamlandı</div>
-    <div id="success-sub">B33 GOLDHEN · KONSOL HAZIR</div>
+    <div id="success-sub">GOLDHEN · KONSOL HAZIR</div>
   </div>
   <div id="wrap"><div id="result" role="status" aria-live="assertive"></div><div id="state"></div><div id="out"></div></div>
 <script>
