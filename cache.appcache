@@ -1,12 +1,16 @@
 CACHE MANIFEST
-# B33 GOLDHEN (rev 68 - GoldHEN 19.3 only)
-# HALKENT GAMING layout revision 2026-12-23-03
+# B33 GOLDHEN (rev 129 - 14.05: goldhen.bin replaced (only 1405))
 
 ./
 index.html
 load.html
 load.html?payload=goldhen
 load.html?payload=goldhen&log=1
+1405/index.html
+1405/f.ttf
+1405/goldhen.bin
+1405/rpc_worker.js
+logs.html
 rpc_worker.js
 js/jb.js
 js/afterglow.js
@@ -32,9 +36,8 @@ bin/patches/1350.bin
 bin/patches/1352.bin
 bin/patches/1400.bin
 bin/patches/1402.bin
-assets/favicon.svg
-assets/halkent-gaming-lounge.svg
-assets/site.css?v=b33-1
+assets/b33ai-profile.svg
+assets/gamerz56k-channel.jpg
 
 NETWORK:
 *
