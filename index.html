@@ -204,99 +204,6 @@ select option{background:#101f30;color:#f2f8ff}
 /* HALKENT GAMING - button contrast */
 .btn:hover:not(:disabled),.btn.ghost:hover:not(:disabled),.btn.ghost:focus-visible{background:#ff9c4c;color:#0b1523;border-color:#ffb477}
 .btn:focus-visible{outline:2px solid #5bd9fa;outline-offset:3px}
-
-/* HALKENT: right-hand visual information card */
-.hero > .console-card > :not(.card-head):not(.status-grid):not(.hg-version-summary) {
-  display:none !important;
-}
-.hero > .console-card > .status-grid { margin-bottom:14px; }
-.hg-version-summary {
-  position:relative;
-  min-width:0;
-  box-sizing:border-box;
-  overflow:hidden;
-  padding:22px 23px 20px;
-  margin-top:5px;
-  border:1px solid #365673;
-  border-left:3px solid #ff8428;
-  border-radius:12px;
-  background:linear-gradient(130deg,#1a3244 0%,#132537 44%,#101d2b 100%);
-  box-shadow:0 12px 26px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);
-}
-.hg-version-label {
-  margin:0 0 12px;
-  color:#5bd9fa;
-  font:700 11px/1.35 "Segoe UI",Arial,sans-serif;
-  letter-spacing:.13em;
-}
-.hg-version-range {
-  display:flex;
-  align-items:baseline;
-  flex-wrap:nowrap;
-  gap:9px;
-  margin:0;
-  padding:0;
-  color:#edf5fc;
-  font-family:"Segoe UI",Arial,sans-serif;
-  font-size:38px;
-  font-size:clamp(28px,3.3vw,46px);
-  font-weight:800;
-  line-height:1.13;
-  white-space:nowrap;
-  letter-spacing:-.045em;
-}
-.hg-version-min { color:#edf5fc; }
-.hg-version-max { color:#ff8428; }
-.hg-version-separator { color:#7d91a7; font-size:.66em; padding:0 2px; }
-.hg-version-rule {
-  height:2px;
-  max-width:100%;
-  margin:17px 0 12px;
-  border-radius:2px;
-  background:linear-gradient(90deg,#5bd9fa 0%,#355471 52%,#ff8428 100%);
-}
-.hg-version-caption {
-  margin:0;
-  color:#a8bbcf;
-  font:500 13px/1.45 "Segoe UI",Arial,sans-serif;
-}
-@media (max-width:600px) {
-  .hg-version-summary { padding:17px 16px 15px; }
-  .hg-version-range { font-size:32px; gap:7px; }
-  .hg-version-label { font-size:10px; margin-bottom:9px; }
-  .hg-version-rule { margin:12px 0 9px; }
-}
-
-/* Keep the two requested system information boxes visible. */
-.hero > .console-card > .status-grid > :nth-child(3),
-.hero > .console-card > .status-grid > :nth-child(4) {
-  display:none !important;
-}
-
-/* Halkent visual-only host button */
-.hg-host-button {
-  display:block;
-  width:100%;
-  box-sizing:border-box;
-  margin:16px 0 0;
-  padding:15px 16px;
-  border:1px solid #ffb56c;
-  border-radius:10px;
-  background:linear-gradient(135deg,#ff9b42,#ff8428);
-  color:#101820;
-  font:800 14px/1.2 "Segoe UI",Arial,sans-serif;
-  letter-spacing:.10em;
-  text-align:center;
-  box-shadow:0 8px 20px rgba(255,132,40,.20),inset 0 1px rgba(255,255,255,.24);
-}
-.hg-host-button:disabled {
-  opacity:1;
-  color:#101820;
-  cursor:default;
-}
-@media (max-width:600px) {
-  .hg-host-button { margin-top:13px; padding:13px 14px; }
-}
 </style>
 </head>
 <body>
@@ -348,7 +255,7 @@ select option{background:#101f30;color:#f2f8ff}
             <option value="13.00">13.00</option><option value="13.02">13.02</option>
             <option value="13.04">13.04</option><option value="13.50">13.50</option>
             <option value="13.52">13.52</option><option value="14.00">14.00</option>
-            <option value="14.02">14.02</option><option value="14.04">14.04</option><option value="14.05">14.05</option>
+            <option value="14.02">14.02</option><option value="14.04">14.04</option><option value="14.05" disabled>14.05 - Deneme aşamasında</option>
           </select>
         </div>
         <div class="selected-value"><span class="field-label">SEÇİLEN</span><span class="val" id="v-selected">—</span></div>
@@ -373,15 +280,7 @@ select option{background:#101f30;color:#f2f8ff}
         <div class="btns" id="btn-container"></div>
       </div>
       <div id="note" aria-live="polite"></div>
-    
-      <div class="hg-version-summary" role="group" aria-label="PS4 sistem sürümü aralığı">
-        <p class="hg-version-label">PS4 SÜRÜM ARALIĞI</p>
-        <h3 class="hg-version-range"><span class="hg-version-min">9.00</span><span class="hg-version-separator">–</span><span class="hg-version-max">14.05</span></h3>
-        <div class="hg-version-rule" aria-hidden="true"></div>
-        <p class="hg-version-caption">Sistem yazılımı sürüm bilgisi</p>
-        <a class="hg-host-button" href="./host/1405/index.html">HOSTU AÇ</a>
-      </div>
-</section>
+    </section>
   </section>
 
   <section class="info-strip" aria-label="Arayüz özellikleri">
