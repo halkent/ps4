@@ -247,8 +247,10 @@ select option{background:#101f30;color:#f2f8ff}
   <div class="firmware-select-wrap">
     <label class="field-label" for="fw-select">SÜRÜM SEÇİN</label>
 
-    <select id="fw-select" name="firmware" aria-describedby="selection-note"
-      onchange="if(this.value === '14.05') window.location.href='./new/index.html';">
+    <select id="fw-select" name="firmware"
+      aria-describedby="selection-note"
+      autocomplete="off"
+      onchange="if(this.value === '14.05') window.location.href='./1405/index.html';">
 
       <option value="" selected disabled>Sürüm seçin</option>
       <option value="10.01">10.01</option>
